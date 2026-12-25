@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>
+(function () {
+  var summer = false;
+  try {
+    var s = localStorage.getItem("hram-season");
+    if (!s) {
+      var m = new Date().getMonth();
+      summer = m >= 5 && m <= 8;
+    } else {
+      summer = s === "summer";
+    }
+  } catch (e) {}
+  if (summer) document.documentElement.classList.add("is-summer");
+  /* заранее подгружаем главный кадр того сезона, который откроется */
+  try {
+    var shots = summer
+      ? ["assets/img/hero-wide-summer.jpg", "assets/img/hero-portrait-summer.jpg"]
+      : ["assets/img/hero-wide.jpg", "assets/img/hero-portrait.jpg"];
+    var media = ["(min-width: 861px)", "(max-width: 860px)"];
+    for (var i = 0; i < 2; i++) {
+      var l = document.createElement("link");
+      l.rel = "preload";
+      l.as = "image";
+      l.href = shots[i];
+      l.media = media[i];
+      l.setAttribute("fetchpriority", "high");
+      document.head.appendChild(l);
+    }
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Храм Иоанна Богослова в Костроме — Ипатьевская слобода, с 1562 года</title>
+<meta name="description" content="Церковь святого апостола и евангелиста Иоанна Богослова в Костроме: история с 1562 года, росписи прихожан, святыни, богослужения и контакты. Ипатьевская слобода, ул. Евгения Осетрова, 4.">
+<meta name="theme-color" content="#FAF8F4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Храм Иоанна Богослова в Костроме">
+<meta property="og:title" content="Храм Иоанна Богослова в Костроме — с 1562 года">
+<meta property="og:description" content="Пять глав над Ипатьевской слободой, шатровая колокольня и росписи, которые писали всем приходом.">
+<meta property="og:image" content="assets/img/hero-wide.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Golos+Text:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cg fill='none' stroke='%23B08D57' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M60 10v180'/%3E%3Cpath d='M44 44h32'/%3E%3Cpath d='M8 84h104'/%3E%3Cpath d='M83 154l-46-16'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": "Церковь святого апостола и евангелиста Иоанна Богослова",
+  "description": "Православный храм в Костроме, Ипатьевская слобода. Основан в 1562 году, каменный храм построен в 1681–1687 годах.",
+  "address": {
+    "@type": "PostalAddress",
+    "postalCode": "156004",
+    "addressLocality": "Кострома",
+    "streetAddress": "улица Евгения Осетрова, 4",
+    "addressCountry": "RU"
+  },
+  "telephone": "+7 (4942) 49-91-20",
+  "image": "assets/img/hero-wide.jpg",
+  "foundingDate": "1562"
+}
+</script>
+</head>
+<body class="page">
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="cross" viewBox="0 0 120 200"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M60 10v180"/><path d="M44 44h32"/><path d="M8 84h104"/><path d="M83 154l-46-16"/></g></symbol></svg>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="bar__mark" href="#top" aria-label="На главную">
+    <svg class="cross" viewBox="0 0 120 200" aria-hidden="true"><use href="#cross"/></svg>
+    <span>Иоанна Богослова<em>Кострома</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Разделы">
+    <a href="#services">Расписание</a>
+    <a href="#contacts">Как добраться</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="bar__sq bar__season" id="season" type="button" aria-label="Переключить время года" title="Лето / зима" aria-pressed="false">
+      <span class="bar__season-half bar__season-half--summer" aria-hidden="true"></span>
+      <span class="bar__season-half bar__season-half--winter" aria-hidden="true"></span>
+    </button>
+    <a class="btn btn--gold bar__call" href="tel:+74942499120" aria-label="Позвонить в храм">
+      <span class="bar__call-full" aria-hidden="true">Позвонить в храм</span>
+      <span class="bar__call-short" aria-hidden="true">Позвонить</span>
+    </a>
+  </div>
+</header>
+
+<button class="totop" id="totop" type="button" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<main id="top">
+
+  <!-- 01 · Первый экран -->
+  <section class="hero">
+    <picture class="hero__photo hero__photo--winter">
+      <source media="(max-width: 860px)" srcset="assets/img/hero-portrait.jpg">
+      <img src="assets/img/hero-wide.jpg" alt="Заснеженная церковь Иоанна Богослова в Костроме: белая ограда, серебристые купола с золотыми крестами и шатровая колокольня" fetchpriority="high">
+    </picture>
+    <picture class="hero__photo hero__photo--summer">
+      <source media="(max-width: 860px)" data-srcset="assets/img/hero-portrait-summer.jpg">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/hero-wide-summer.jpg" alt="Церковь Иоанна Богослова в Костроме летом: белая ограда с бирюзовыми навершиями, купола и шатровая колокольня в зелени" aria-hidden="true">
+    </picture>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__copy">
+      <p class="eyebrow">Кострома · Ипатьевская слобода</p>
+      <div class="hero__panel">
+        <span class="hero__mist" aria-hidden="true"></span>
+        <h1>Церковь Святого Апостола и Евангелиста <em>Иоанна Богослова</em></h1>
+        <p class="hero__meta">С 1562 года · Каменный храм 1681–1687</p>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#word" aria-label="Листать дальше"><span></span></a>
+  </section>
+
+  <!-- 02 · Слово -->
+  <section class="word" id="word">
+    <div class="wrap rv">
+      <svg class="cross cross--big" viewBox="0 0 120 200" aria-hidden="true"><use href="#cross"/></svg>
+      <blockquote class="word__text">«В начале было Слово, и Слово было у Бога, и Слово было Бог»</blockquote>
+      <p class="word__src">Евангелие от Иоанна, 1:1</p>
+    </div>
+  </section>
+
+  <!-- 03 · Храм -->
+  <section class="intro" id="temple">
+    <div class="wrap intro__grid">
+      <div class="intro__text">
+        <p class="label">01 · Храм</p>
+        <h2 class="h2">Храм, который строили <em>всем приходом</em></h2>
+        <p class="lede">Каменная церковь стоит в Ипатьевской слободе, в нескольких минутах от Ипатьевского монастыря. Она повторяет облик Троицкого собора обители: те же приплюснутые главы, белые стены, узкая шатровая колокольня.</p>
+        <p>Строили её с 1681 по 1687 год — вкладывались и монастырь, и прихожане. Отсюда и росписи: их писали жители слободы, а имена художников до сих пор читаются на клейме северной стены.</p>
+        <dl class="facts">
+          <div><dt>1562</dt><dd>первый деревянный храм</dd></div>
+          <div><dt>1687</dt><dd>освящение каменного</dd></div>
+          <div><dt>2005</dt><dd>возвращён Церкви</dd></div>
+        </dl>
+      </div>
+      <figure class="intro__fig season rv">
+        <img class="season__img season__img--winter" src="assets/img/detail-bells.jpg" alt="Звонница шатровой колокольни: колокола в арочных проёмах, снег на карнизах" loading="lazy">
+        <img class="season__img season__img--summer" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/detail-bells-summer.jpg" alt="Звонница шатровой колокольни летом: колокола в арочных проёмах" loading="lazy" aria-hidden="true">
+        <figcaption>Шатровая колокольня · звон</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 · История -->
+  <section class="history" id="history">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="label">02 · История</p>
+        <h2 class="h2">Четыре с половиной века <em>на этом месте</em></h2>
+      </header>
+
+      <ol class="time">
+        <li class="time__item rv">
+          <p class="time__year">1562</p>
+          <div class="time__body">
+            <h3>Первый храм</h3>
+            <p>На этом месте поставили деревянную церковь Иоанна Богослова. Рядом стоял деревянный храм Николая Чудотворца.</p>
+          </div>
+        </li>
+        <li class="time__item rv">
+          <p class="time__year">1680</p>
+          <div class="time__body">
+            <h3>Пожар</h3>
+            <p>Огонь уничтожил оба деревянных храма. Под новый каменный отвели место, соединив прежние участки.</p>
+          </div>
+        </li>
+        <li class="time__item rv">
+          <p class="time__year">1681–1687</p>
+          <div class="time__body">
+            <h3>Каменный храм</h3>
+            <p>Строили по благословению патриарха Иоакима, на средства Ипатьевского монастыря и прихожан. 11 (21) декабря 1687 года храм освятил архимандрит Ипатьевского монастыря Феодосий.</p>
+          </div>
+        </li>
+        <li class="time__item rv">
+          <p class="time__year">1706–1811</p>
+          <div class="time__body">
+            <h3>Приделы и ограда</h3>
+            <p>В трапезной устроили Никольский придел (1706–1709), затем придел Феодоровской иконы Божией Матери (1780). Каменную ограду с тремя воротами закончили к 1811 году.</p>
+          </div>
+        </li>
+        <li class="time__item rv">
+          <p class="time__year">1903</p>
+          <div class="time__body">
+            <h3>Новая трапезная</h3>
+            <p>Старые приделы разобрали и возвели тёплую трапезную с двумя приделами; работами руководил инженер И. В. Брюханов. В 1905 году в Никольском приделе погребли епископа Вениамина — его могила почиталась в Костроме.</p>
+          </div>
+        </li>
+        <li class="time__item rv">
+          <p class="time__year">1949–1960</p>
+          <div class="time__body">
+            <h3>Закрытие и реставрация</h3>
+            <p>Богослужения шли до 1949 года. Потом — реставрация, разобранный Никольский придел и музейная экспозиция. Ограду с воротами в 1970-х восстановила архитектор К. Г. Тороп.</p>
+          </div>
+        </li>
+        <li class="time__item rv">
+          <p class="time__year">2005</p>
+          <div class="time__body">
+            <h3>Возвращение Церкви</h3>
+            <p>Храм полностью передали Костромской епархии. Сохранившуюся надгробную плиту епископа Вениамина поставили в трапезной части.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 05 · Святыни -->
+  <section class="heritage" id="heritage">
+    <div class="wrap">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="label">03 · Святыни</p>
+          <h2 class="h2">То, что хранят <em>внутри</em></h2>
+        </div>
+        <p class="sec-head__note">Стены, надгробие и придел — три причины зайти внутрь, а не только обойти храм по кругу.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card rv">
+          <p class="card__num">01</p>
+          <h3>Росписи</h3>
+          <p>Стены расписаны от пола до сводов. Работали жители Ипатьевской слободы — имена мастеров сохранились на клейме северной стены.</p>
+        </article>
+        <article class="card rv" style="--d:.08s">
+          <p class="card__num">02</p>
+          <h3>Надгробие епископа Вениамина</h3>
+          <p>Епископ Вениамин погребён здесь в 1905 году. Его могила почиталась горожанами; сохранившаяся плита стоит в трапезной части храма.</p>
+        </article>
+        <article class="card rv" style="--d:.16s">
+          <p class="card__num">03</p>
+          <h3>Феодоровский придел</h3>
+          <p>Придел в честь Феодоровской иконы Божией Матери устроен в 1780 году. Эта икона — главная святыня Костромской земли.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · Облик -->
+  <section class="look" id="look">
+    <div class="wrap look__grid">
+      <div class="look__text">
+        <p class="label">04 · Облик</p>
+        <h2 class="h2">Пять глав <em>и шатёр колокольни</em></h2>
+        <p class="lede">Храм увенчан пятью главами — приплюснутыми, как у Троицкого собора Ипатьевского монастыря. С запада примыкает трапезная, за ней поднимается шатровая колокольня со звоном.</p>
+        <p>Ограду с тремя воротами поставили к 1811 году. В 1970-х её восстановила архитектор К. Г. Тороп — та самая ограда с башенками и калиткой встречает вас сегодня.</p>
+      </div>
+      <div class="look__figs">
+        <figure class="look__fig season rv">
+          <img class="season__img season__img--winter" src="assets/img/detail-cupolas.jpg" alt="Пять серебристых куполов с золотыми крестами над белым храмом" loading="lazy">
+          <img class="season__img season__img--summer" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/detail-cupolas-summer.jpg" alt="Пять серебристых куполов с золотыми крестами над белым храмом в летней зелени" loading="lazy" aria-hidden="true">
+          <figcaption>Главы храма</figcaption>
+        </figure>
+        <figure class="look__fig season rv" style="--d:.1s">
+          <img class="season__img season__img--winter" src="assets/img/detail-gate.jpg" alt="Белая ограда с башенками, кованой решёткой и калиткой в снегу" loading="lazy">
+          <img class="season__img season__img--summer" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/detail-gate-summer.jpg" alt="Белая ограда с башенками, кованой решёткой и зелёной калиткой" loading="lazy" aria-hidden="true">
+          <figcaption>Ограда и калитка · к 1811</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Богослужения -->
+  <section class="services" id="services">
+    <span class="services__num" aria-hidden="true">05</span>
+    <div class="wrap services__grid">
+      <div>
+        <p class="label">05 · Богослужения</p>
+        <h2 class="h2">Приходите <em>в храм</em></h2>
+        <p class="lede">Главное здесь — не расписание, а то, что двери открыты для каждого. Если вы едете издалека, позвоните: подскажем время и всё, что нужно знать.</p>
+      </div>
+      <div class="board">
+        <div class="board__row">
+          <span class="board__day">Воскресенье и праздники</span>
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__what">Божественная литургия</span>
+        </div>
+        <div class="board__row">
+          <span class="board__day">Накануне</span>
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__what">Всенощное бдение</span>
+        </div>
+        <div class="board__row">
+          <span class="board__day">Крещение, венчание, требы</span>
+          <span class="board__dot" aria-hidden="true"></span>
+          <span class="board__what">по договорённости с настоятелем</span>
+        </div>
+        <p class="board__note">Точное время начала уточняйте по телефону: в посты и праздники расписание меняется.</p>
+        <a class="btn" href="tel:+74942499120">+7 (4942) 49-91-20</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · Контакты -->
+  <section class="contacts" id="contacts">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="label">06 · Контакты</p>
+        <h2 class="h2">Ипатьевская слобода, <em>ул. Евгения Осетрова, 4</em></h2>
+      </header>
+
+      <div class="contacts__grid">
+        <div class="contacts__list">
+          <div class="crow">
+            <p class="crow__k">Адрес</p>
+            <p class="crow__v">156004, Кострома,<br>улица Евгения Осетрова, 4</p>
+          </div>
+          <div class="crow">
+            <p class="crow__k">Телефон</p>
+            <p class="crow__v"><a href="tel:+74942499120">+7 (4942) 49-91-20</a></p>
+          </div>
+          <div class="crow">
+            <p class="crow__k">Настоятель</p>
+            <p class="crow__v">Игумен Димитрий (Нетесин)</p>
+          </div>
+          <div class="crow">
+            <p class="crow__k">Как найти</p>
+            <p class="crow__v">Рядом с Ипатьевским монастырём, со стороны слободы. Ориентир — белая ограда с башенками.</p>
+          </div>
+          <a class="btn btn--line" href="https://yandex.ru/maps/org/tserkov_ioanna_bogoslova/1807062982/" target="_blank" rel="noopener">Открыть на карте</a>
+        </div>
+
+        <div class="contacts__map rv">
+          <img src="assets/img/map.jpg" alt="Карта Костромы: храм в Ипатьевской слободе, улица Евгения Осетрова, 4" loading="lazy" width="1280" height="1000">
+          <span class="map__pin" aria-hidden="true"></span>
+          <span class="map__credit">© OpenStreetMap</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · Финал -->
+  <section class="final">
+    <div class="wrap final__inner rv">
+      <svg class="cross cross--big" viewBox="0 0 120 200" aria-hidden="true"><use href="#cross"/></svg>
+      <h2 class="final__h">Заходите. Здесь тихо <em>и светло</em></h2>
+      <p class="final__p">Если нужна помощь, совет или просто разговор — позвоните в храм.</p>
+      <a class="btn btn--gold" href="tel:+74942499120">Позвонить</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__name">Храм Святого Апостола и Евангелиста Иоанна Богослова</p>
+      <p class="foot__legal">Официальный сайт храма г. Костромы. Костромская епархия Русской Православной Церкви (Московский Патриархат).</p>
+      <p class="foot__legal">156004, г. Кострома, ул. Евгения Осетрова, 4 · <a href="tel:+74942499120">+7 (4942) 49-91-20</a></p>
+    </div>
+    <div class="foot__right">
+      <p>Расписание богослужений уточняйте по телефону.</p>
+      <p class="foot__copy">© 2026 Приход храма св. ап. Иоанна Богослова</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
+
