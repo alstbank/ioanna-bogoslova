@@ -13,8 +13,8 @@
   --gold-deep:#9A7A46;
   --gold-soft:#CDB08A;
   --ink:#211F1B;
-  --ink-soft:#5D574E;
-  --ink-mute:#8A8377;
+  --ink-soft:#26221E;
+  --ink-mute:#26221E;
   --dark:#171613;
   --dark-2:#201E1A;
   --line:rgba(33,31,27,.14);
@@ -549,7 +549,7 @@ html.is-summer .snow{opacity:0}
   font-size:.88rem;
   font-weight:500;
   letter-spacing:.05em;
-  color:rgba(21,20,15,.88);
+  color:var(--ink-soft);
   text-shadow:none;
 }
 
@@ -620,7 +620,7 @@ html.is-summer .snow{opacity:0}
   font-size:.72rem;
   letter-spacing:.24em;
   text-transform:uppercase;
-  color:#6C7681;
+  color:var(--ink-soft);
 }
 
 /* ---------- 03 · храм ---------- */
@@ -774,7 +774,7 @@ html.is-summer .snow{opacity:0}
   margin-bottom:clamp(18px,2.4vw,30px);
 }
 .card p:last-child{
-  color:rgba(23,22,19,.82);
+  color:var(--ink-soft);
   font-size:.97rem;
   line-height:1.6;
   max-width:34ch;
@@ -1034,7 +1034,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   font-size:.78rem;
   letter-spacing:.14em;
   text-transform:uppercase;
-  color:rgba(240,244,250,.78);
+  color:#F1F4F8;
   text-align:center;
 }
 .lightbox__sep{opacity:.5}
@@ -1104,7 +1104,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 .services .label::after{background:linear-gradient(to right,rgba(242,249,255,.85),transparent)}
 .services .h2{color:#171613}
 .services .h2 em{color:#1B2A3E}
-.services .lede{color:#1F2C3B;margin-top:clamp(22px,3vw,32px)}
+.services .lede{color:var(--ink-soft);margin-top:clamp(22px,3vw,32px)}
 
 .board{border-top:1px solid rgba(245,250,255,.5)}
 .board__row{
@@ -1115,31 +1115,25 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   border-bottom:1px solid rgba(245,250,255,.5);
   font-size:.97rem;
 }
-.board__day{flex:none;color:rgba(23,22,19,.72);max-width:45%}
+.board__day{flex:none;color:var(--ink-soft);max-width:45%}
 .board__dot{flex:1;height:1px;border-bottom:1px dotted rgba(23,22,19,.35);transform:translateY(-.25em)}
-.board__what{font-family:var(--serif);font-size:1.12rem;letter-spacing:.005em;text-align:right;color:var(--ink)}
+.board__what{font-family:var(--sans);font-size:.95rem;font-weight:500;letter-spacing:0;text-align:right;color:var(--ink-soft)}
 .board__note{
   margin:clamp(20px,2.6vw,26px) 0 clamp(24px,3vw,30px);
   font-size:.82rem;
   line-height:1.55;
-  color:rgba(23,22,19,.78);
+  color:var(--ink-soft);
   max-width:40ch;
 }
 .board .btn:not(.btn--gold){
   background:transparent;
   border-color:rgba(23,22,19,.45);
   color:var(--ink);
-  font-family:var(--serif);
-  font-size:1.12rem;
-  letter-spacing:.02em;
   min-height:58px;
   padding-inline:2em;
 }
 .board .btn:not(.btn--gold):hover{background:var(--gold);border-color:var(--gold);color:#1A1815}
 .board .btn--gold{
-  font-family:var(--serif);
-  font-size:1.12rem;
-  letter-spacing:.02em;
   min-height:58px;
   padding-inline:2em;
 }
@@ -1148,7 +1142,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 .board__local{
   font-size:.82rem;
   letter-spacing:.06em;
-  color:rgba(23,22,19,.78);
+  color:var(--ink-soft);
   text-decoration:none;
   border-bottom:1px solid rgba(23,22,19,.38);
   padding-bottom:2px;
@@ -1270,7 +1264,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   bottom:8px;
   font-size:.62rem;
   letter-spacing:.04em;
-  color:rgba(33,31,27,.45);
+  color:var(--ink-soft);
 }
 
 /* ---------- 07 · мы в сети ---------- */
@@ -1369,7 +1363,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 .articles .label::after{background:linear-gradient(to right,rgba(242,249,255,.85),transparent)}
 .articles .h2{color:#171613}
 .articles .h2 em{color:#1B2A3E}
-.articles .sec-head__note{color:#1F2C3B}
+.articles .sec-head__note{color:var(--ink-soft)}
 .articles__grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -1617,12 +1611,12 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 }
 .callbox__num{
   display:inline-block;
-  font-family:var(--serif);
-  font-weight:500;
-  font-size:clamp(1.5rem,1.15rem + 1.6vw,2rem);
-  line-height:1.1;
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:clamp(1.35rem,1.1rem + 1.3vw,1.75rem);
+  line-height:1.15;
   letter-spacing:.01em;
-  color:var(--ink);
+  color:var(--ink-soft);
   text-decoration:none;
   border-bottom:1px solid transparent;
   transition:color .25s var(--ease),border-color .25s var(--ease);
