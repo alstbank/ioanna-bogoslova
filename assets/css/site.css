@@ -1362,10 +1362,8 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 .social::before{
   content:"";
   position:absolute;
-  inset:-30% -10% auto auto;
-  width:70%;
-  height:120%;
-  background:radial-gradient(circle at 70% 40%,rgba(120,160,205,.2),transparent 62%);
+  inset:0;
+  background:radial-gradient(ellipse 46% 55% at 78% 32%,rgba(120,160,205,.18),transparent 100%);
   pointer-events:none;
 }
 .social__grid{
