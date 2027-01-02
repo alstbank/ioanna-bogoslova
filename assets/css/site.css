@@ -1095,23 +1095,23 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 .articles{
   position:relative;
   padding:clamp(84px,11vw,150px) 0;
-  background:linear-gradient(to bottom,#1F1E1A 0%,#151411 100%);
-  color:var(--snow);
+  background:#7E8EA6;
+  color:var(--ink);
   overflow:hidden;
 }
 .articles::before{
   content:"";
   position:absolute;
-  inset:auto -10% -50% 45%;
-  height:120%;
-  background:radial-gradient(circle at 60% 60%,rgba(176,141,87,.2),transparent 62%);
+  inset:0;
+  background:radial-gradient(58% 62% at 15% 0%,rgba(235,244,252,.22),transparent 66%);
   pointer-events:none;
 }
 .articles .wrap{position:relative}
-.articles .label{color:var(--gold-soft)}
-.articles .h2{color:var(--snow)}
-.articles .h2 em{color:var(--gold-soft)}
-.articles .sec-head__note{color:rgba(250,248,244,.66)}
+.articles .label{color:#1E2B3A}
+.articles .label::after{background:linear-gradient(to right,rgba(242,249,255,.85),transparent)}
+.articles .h2{color:#171613}
+.articles .h2 em{color:#1B2A3E}
+.articles .sec-head__note{color:#1F2C3B}
 .articles__grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -1168,7 +1168,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 .article__num{
   font-size:.68rem;
   letter-spacing:.22em;
-  color:var(--gold-soft);
+  color:#E6D2AB;
   font-variant-numeric:tabular-nums;
 }
 .article__title{
@@ -1187,17 +1187,16 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   font-size:.66rem;
   letter-spacing:.18em;
   text-transform:uppercase;
-  color:rgba(250,248,244,.42);
+  color:rgba(242,248,255,.64);
 }
 .articles__more{display:flex;justify-content:center;margin-top:clamp(28px,4vw,44px)}
 
 /* ---------- 09 · финал ---------- */
 
 .final{
-  background:linear-gradient(to bottom,var(--ice) 0%,var(--snow) 100%);
+  background:linear-gradient(to bottom,#7E8EA6 0%,var(--ice) 38%,var(--snow) 100%);
   padding:clamp(90px,12vw,160px) 0;
   text-align:center;
-  border-top:1px solid var(--line-soft);
 }
 .final__inner{max-width:760px;margin-inline:auto}
 .final__h{
