@@ -168,7 +168,8 @@
     lbCount.textContent = (i + 1) + " / " + n;
     lbWant = full;
 
-    if (compact === full) {
+    /* на компьютере рамка и просмотр показывают один и тот же полный кадр */
+    if (!stageCompact()) {
       if (lbImg.getAttribute("src") !== full) lbImg.src = full;
       return;
     }
