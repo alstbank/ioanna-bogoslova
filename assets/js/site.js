@@ -54,6 +54,47 @@
     items.forEach(function (el) { el.classList.add("is-in"); });
   }
 
+  /* ---------- статьи: на телефоне длинный список спрятан в папку ---------- */
+  var folder = document.getElementById("articles-folder");
+  var artGrid = document.getElementById("articles-grid");
+  var foldMq = window.matchMedia("(max-width: 760px)");
+
+  function setFolder(open) {
+    if (!folder || !artGrid) return;
+    folder.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      artGrid.classList.remove("is-folded");
+      artGrid.classList.remove("is-opening");
+      void artGrid.offsetWidth;
+      artGrid.classList.add("is-opening");
+    } else {
+      artGrid.classList.remove("is-opening");
+      artGrid.classList.add("is-folded");
+    }
+  }
+
+  function syncFolder() {
+    if (!folder || !artGrid) return;
+    if (foldMq.matches) {
+      folder.hidden = false;
+      setFolder(false);
+    } else {
+      folder.hidden = true;
+      folder.setAttribute("aria-expanded", "true");
+      artGrid.classList.remove("is-folded");
+      artGrid.classList.remove("is-opening");
+    }
+  }
+
+  if (folder && artGrid) {
+    syncFolder();
+    folder.addEventListener("click", function () {
+      setFolder(folder.getAttribute("aria-expanded") !== "true");
+    });
+    if (foldMq.addEventListener) foldMq.addEventListener("change", syncFolder);
+    else if (foldMq.addListener) foldMq.addListener(syncFolder);
+  }
+
   /* ---------- переключатель лето / зима ---------- */
   /* на пробе два переключателя (кленовый и берёзовый лист) - работают оба */
   var seasonBtns = Array.prototype.slice.call(document.querySelectorAll("[data-season]"));
