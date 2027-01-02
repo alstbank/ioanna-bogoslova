@@ -12,6 +12,7 @@
 
   var BASE = "assets/img/gallery/";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var narrowMq = window.matchMedia ? window.matchMedia("(max-width: 760px)") : { matches: false };
 
   /* порядок кадров - прогулкой: общие виды, детали, а не вразнобой.
      pos - куда смотрит кадр в рамке 3:2, чтобы не обрезать главное. */
@@ -56,14 +57,26 @@
   var lastFocus = null;
   var warmStarted = false;
   var lastStageUrl = img.getAttribute("src");
+  var lbWant = "";
+
+  /* Кеш уже загруженных кадров: держим последние 12 картинок, чтобы
+     листание было мгновенным и браузер не грузил их заново. */
+  var cache = {};
+  var cacheOrder = [];
+  var CACHE_MAX = 12;
 
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
   }
 
-  function photoUrl(key, i) {
+  /* compact = кадр 800 px (-md.jpg) для рамки на телефоне; полный - 1600 px */
+  function photoUrl(key, i, compact) {
     var a = ALBUMS[key];
-    return BASE + a.prefix + "-" + pad(a.order[i]) + ".jpg";
+    return BASE + a.prefix + "-" + pad(a.order[i]) + (compact ? "-md" : "") + ".jpg";
+  }
+
+  function stageCompact() {
+    return narrowMq.matches;
   }
 
   function photoPos(key, i) {
@@ -76,35 +89,56 @@
     return "Храм апостола Иоанна Богослова, " + a.what + " - фото " + (i + 1) + " из " + a.order.length;
   }
 
-  function preload(key, i) {
+  function getImage(url) {
+    var im = cache[url];
+    if (im) return im;
+    im = new Image();
+    im.decoding = "async";
+    im.src = url;
+    cache[url] = im;
+    cacheOrder.push(url);
+    while (cacheOrder.length > CACHE_MAX) {
+      var old = cacheOrder.shift();
+      if (old !== url) delete cache[old];
+    }
+    return im;
+  }
+
+  function preload(key, i, compact) {
     var a = ALBUMS[key];
     var n = a.order.length;
     var k = ((i % n) + n) % n;
-    var url = photoUrl(key, k);
-    if (url !== lastStageUrl) {
-      var im = new Image();
-      im.src = url;
-    }
+    var url = photoUrl(key, k, compact);
+    var im = getImage(url);
+    /* декодируем заранее, чтобы кадр не тормозил в момент показа */
+    if (im.decode) im.decode().catch(function () {});
   }
 
   function preloadNeighbors() {
     if (!warmStarted) return;
-    preload(current, index[current] - 1);
-    preload(current, index[current] + 1);
+    var compact = stageCompact();
+    var d;
+    for (d = -2; d <= 2; d++) {
+      if (d !== 0) preload(current, index[current] + d, compact);
+    }
+    if (!lb.hidden) {
+      for (d = -1; d <= 1; d++) preload(current, index[current] + d, false);
+    }
   }
 
   function warm() {
     if (warmStarted) return;
     warmStarted = true;
     preloadNeighbors();
-    preload(current === "ext" ? "int" : "ext", index[current === "ext" ? "int" : "ext"]);
+    var other = current === "ext" ? "int" : "ext";
+    preload(other, index[other], stageCompact());
   }
 
   function syncStage() {
     var a = ALBUMS[current];
     var i = index[current];
     var n = a.order.length;
-    var url = photoUrl(current, i);
+    var url = photoUrl(current, i, stageCompact());
 
     img.style.objectPosition = photoPos(current, i);
     img.alt = photoAlt(current, i);
@@ -127,11 +161,33 @@
     var a = ALBUMS[current];
     var i = index[current];
     var n = a.order.length;
-    var url = photoUrl(current, i);
-    if (lbImg.getAttribute("src") !== url) lbImg.src = url;
+    var full = photoUrl(current, i);
+    var compact = photoUrl(current, i, true);
     lbImg.alt = photoAlt(current, i);
     lbCap.textContent = a.name;
     lbCount.textContent = (i + 1) + " / " + n;
+    lbWant = full;
+
+    if (compact === full) {
+      if (lbImg.getAttribute("src") !== full) lbImg.src = full;
+      return;
+    }
+
+    /* На телефоне полный кадр 1600 px может ещё грузиться: сначала показываем
+       уже загруженный кадр 800 px, затем подменяем полным, когда он готов. */
+    var ready = cache[full];
+    if (ready && ready.complete && ready.naturalWidth) {
+      if (lbImg.getAttribute("src") !== full) lbImg.src = full;
+      return;
+    }
+    if (lbImg.getAttribute("src") !== compact) lbImg.src = compact;
+    var im = getImage(full);
+    var swap = function () {
+      if (lbWant !== full) return;
+      if (im.naturalWidth) lbImg.src = full;
+    };
+    if (im.complete && im.naturalWidth) swap();
+    else im.addEventListener("load", swap);
   }
 
   function render() {
@@ -157,10 +213,12 @@
     lastFocus = document.activeElement;
     syncLightbox();
     lb.hidden = false;
+    document.documentElement.classList.add("is-lb");
     requestAnimationFrame(function () {
       lb.classList.add("is-open");
     });
     document.body.style.overflow = "hidden";
+    preloadNeighbors();
     if (lbClose) lbClose.focus({ preventScroll: true });
   }
 
@@ -168,18 +226,23 @@
     if (lb.hidden) return;
     lb.classList.remove("is-open");
     lb.hidden = true;
+    document.documentElement.classList.remove("is-lb");
+    lbWant = "";
     document.body.style.overflow = "";
     if (lastFocus && typeof lastFocus.focus === "function") {
       lastFocus.focus({ preventScroll: true });
     }
   }
 
-  /* мягкое появление нового кадра */
+  /* мягкое появление нового кадра - через анимацию без пересчёта вёрстки */
+  var popAnim = null;
   img.addEventListener("load", function () {
-    img.classList.remove("is-pop");
-    if (reduce) return;
-    void img.offsetWidth;
-    img.classList.add("is-pop");
+    if (reduce || !img.animate) return;
+    if (popAnim && popAnim.cancel) popAnim.cancel();
+    popAnim = img.animate([{ opacity: 0.35 }, { opacity: 1 }], {
+      duration: 420,
+      easing: "cubic-bezier(.16,1,.3,1)"
+    });
   });
 
   tabs.forEach(function (tab) {
@@ -203,6 +266,7 @@
 
   stage.addEventListener("click", function (e) {
     if (e.target.closest("button")) return;
+    if (Date.now() - swipeAt < 400) return;
     openLightbox();
   });
 
@@ -219,25 +283,58 @@
     }
   });
 
-  /* свайп по большому кадру */
+  /* свайп по большому кадру: кадр следует за пальцем и плавно возвращается */
   var stageX = null;
   var stageY = null;
+  var stageLock = false;
+  var swipeAt = 0;
+
+  function stageReset() {
+    img.style.transition = "transform .28s cubic-bezier(.16,1,.3,1)";
+    img.style.transform = "";
+  }
+
   stage.addEventListener("touchstart", function (e) {
     if (e.touches && e.touches.length === 1) {
       stageX = e.touches[0].clientX;
       stageY = e.touches[0].clientY;
+      stageLock = false;
+      img.style.transition = "none";
     }
+  }, { passive: true });
+  stage.addEventListener("touchmove", function (e) {
+    if (stageX === null || !e.touches || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var dx = t.clientX - stageX;
+    var dy = t.clientY - stageY;
+    if (!stageLock) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      stageLock = Math.abs(dx) > Math.abs(dy);
+    }
+    if (!stageLock) return;
+    var shift = Math.max(-64, Math.min(64, dx * 0.36));
+    img.style.transform = "translate3d(" + shift + "px,0,0)";
   }, { passive: true });
   stage.addEventListener("touchend", function (e) {
     if (stageX === null) return;
     var t = e.changedTouches && e.changedTouches[0];
     var dx = t ? t.clientX - stageX : 0;
     var dy = t ? t.clientY - stageY : 0;
+    var moved = stageLock;
     stageX = null;
     stageY = null;
-    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+    stageLock = false;
+    stageReset();
+    if (moved && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      swipeAt = Date.now();
       go(dx < 0 ? 1 : -1);
     }
+  }, { passive: true });
+  stage.addEventListener("touchcancel", function () {
+    stageX = null;
+    stageY = null;
+    stageLock = false;
+    stageReset();
   }, { passive: true });
 
   lbPrev.addEventListener("click", function () {
@@ -275,17 +372,56 @@
     }
   });
 
-  /* свайп в полноэкранном просмотре */
+  /* свайп в полноэкранном просмотре: кадр следует за пальцем */
   var lbX = null;
+  var lbY = null;
+  var lbLock = false;
+
+  function lbReset() {
+    lbImg.style.transition = "transform .28s cubic-bezier(.16,1,.3,1)";
+    lbImg.style.transform = "";
+  }
+
   lb.addEventListener("touchstart", function (e) {
-    if (e.touches && e.touches.length === 1) lbX = e.touches[0].clientX;
+    if (e.touches && e.touches.length === 1) {
+      lbX = e.touches[0].clientX;
+      lbY = e.touches[0].clientY;
+      lbLock = false;
+      lbImg.style.transition = "none";
+    }
+  }, { passive: true });
+  lb.addEventListener("touchmove", function (e) {
+    if (lbX === null || !e.touches || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var dx = t.clientX - lbX;
+    var dy = t.clientY - lbY;
+    if (!lbLock) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      lbLock = Math.abs(dx) > Math.abs(dy);
+    }
+    if (!lbLock) return;
+    var shift = Math.max(-80, Math.min(80, dx * 0.4));
+    lbImg.style.transform = "translate3d(" + shift + "px,0,0)";
   }, { passive: true });
   lb.addEventListener("touchend", function (e) {
     if (lbX === null) return;
     var t = e.changedTouches && e.changedTouches[0];
     var dx = t ? t.clientX - lbX : 0;
+    var dy = t ? t.clientY - lbY : 0;
+    var moved = lbLock;
     lbX = null;
-    if (Math.abs(dx) > 48) go(dx < 0 ? 1 : -1);
+    lbY = null;
+    lbLock = false;
+    lbReset();
+    if (moved && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+      go(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+  lb.addEventListener("touchcancel", function () {
+    lbX = null;
+    lbY = null;
+    lbLock = false;
+    lbReset();
   }, { passive: true });
 
   /* соседние кадры подгружаем, когда галерея уже близко к экрану */
@@ -301,6 +437,14 @@
     io.observe(album);
   } else {
     warm();
+  }
+
+  /* при смене ширины (поворот телефона) переключаем размер кадра рамки */
+  if (narrowMq.addEventListener) {
+    narrowMq.addEventListener("change", function () {
+      lastStageUrl = "";
+      render();
+    });
   }
 
   syncStage();

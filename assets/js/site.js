@@ -329,7 +329,7 @@
 
     var frame = function (t) {
       window.requestAnimationFrame(frame);
-      if (document.hidden || (isSummer() && t - seasonAt > 1400)) {
+      if (document.hidden || root.classList.contains("is-lb") || (isSummer() && t - seasonAt > 1400)) {
         ctx.clearRect(0, 0, w, h);
         last = 0;
         return;
