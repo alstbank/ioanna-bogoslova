@@ -801,6 +801,18 @@ html.is-summer .snow{opacity:0}
   border-top:2px solid var(--gold);
   transition:transform .5s var(--ease),background .5s var(--ease);
 }
+/* низ карточки плавно растворяется в фоне страницы, как синие блоки */
+.card::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:clamp(80px,7vw,104px);
+  background:linear-gradient(to bottom,rgba(250,248,244,0) 0%,var(--snow) 100%);
+  pointer-events:none;
+}
+.card > *{position:relative;z-index:1}
 .card:hover{transform:translateY(-4px);background:#899AB2}
 .card h3{color:#171613}
 .card__num{
@@ -1384,7 +1396,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 .articles{
   position:relative;
   padding:clamp(84px,11vw,150px) 0;
-  background:#7E8EA6;
+  background:linear-gradient(to bottom,var(--ice) 0,#AEBACC 70px,#7E8EA6 200px);
   color:var(--ink);
   overflow:hidden;
 }
