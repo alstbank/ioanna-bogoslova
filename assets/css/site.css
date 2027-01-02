@@ -1476,6 +1476,42 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 }
 .foot__legal + .foot__legal{margin-top:.5em}
 .foot__legal a{text-decoration:none;border-bottom:1px solid var(--line-soft)}
+.foot__contacts{
+  display:grid;
+  gap:.7em;
+  margin-top:1.35em;
+  max-width:52ch;
+}
+.foot__contact{
+  display:grid;
+  grid-template-columns:7.6em minmax(0,1fr);
+  gap:.8em;
+  align-items:baseline;
+  font-size:.88rem;
+  line-height:1.5;
+  color:var(--ink-soft);
+}
+.foot__contact-k{
+  font-size:.66rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:500;
+  color:var(--gold-deep);
+}
+.foot__contact-v a{
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid var(--line-soft);
+  transition:color .25s var(--ease),border-color .25s var(--ease);
+}
+.foot__contact-v a:hover{color:var(--gold-deep);border-color:var(--gold)}
+.foot__contact-note{
+  display:inline-block;
+  margin-left:.35em;
+  font-size:.82em;
+  color:var(--ink-mute);
+  white-space:nowrap;
+}
 .foot__right{
   font-size:.8rem;
   line-height:1.6;
@@ -1483,6 +1519,130 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   text-align:right;
 }
 .foot__copy{margin-top:.9em;letter-spacing:.04em}
+
+/* ---------- окно «Позвонить в храм» ---------- */
+
+.callbox{
+  position:fixed;
+  inset:0;
+  z-index:1300;
+  display:grid;
+  place-items:center;
+  padding:clamp(14px,4vw,40px);
+  opacity:0;
+  transition:opacity .22s ease;
+}
+.callbox[hidden]{display:none}
+.callbox.is-open{opacity:1}
+.callbox__backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(14,17,21,.62);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.callbox__card{
+  position:relative;
+  width:min(520px,100%);
+  max-height:calc(100vh - 28px);
+  overflow:auto;
+  padding:clamp(24px,4vw,38px);
+  background:var(--snow);
+  border:1px solid rgba(154,122,70,.5);
+  box-shadow:0 44px 100px -44px rgba(0,0,0,.65);
+  transform:translateY(12px);
+  transition:transform .28s var(--ease);
+}
+.callbox.is-open .callbox__card{transform:none}
+.callbox__x{
+  appearance:none;
+  position:absolute;
+  top:12px;
+  right:12px;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:2px;
+  background:transparent;
+  color:var(--ink-mute);
+  cursor:pointer;
+  transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease);
+}
+.callbox__x svg{width:20px;height:20px}
+.callbox__x:hover{color:var(--gold-deep);border-color:var(--gold);background:rgba(154,122,70,.06)}
+.callbox__x:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.callbox__title{
+  margin:.35em 0 .1em;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(1.7rem,1.3rem + 1.8vw,2.3rem);
+  line-height:1.05;
+  letter-spacing:-.01em;
+}
+.callbox__list{margin-top:clamp(18px,2.4vw,26px)}
+.callbox__row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px 16px;
+  padding:clamp(16px,2vw,20px) 0;
+  border-top:1px solid var(--line-soft);
+}
+.callbox__row:last-child{border-bottom:1px solid var(--line-soft)}
+.callbox__kind{
+  font-size:.68rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:500;
+  color:var(--gold-deep);
+  margin-bottom:.45em;
+}
+.callbox__num{
+  display:inline-block;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(1.5rem,1.15rem + 1.6vw,2rem);
+  line-height:1.1;
+  letter-spacing:.01em;
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+  transition:color .25s var(--ease),border-color .25s var(--ease);
+}
+.callbox__num:hover{color:var(--gold-deep);border-color:var(--gold)}
+.callbox__num:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.callbox__note{
+  margin-top:.5em;
+  font-size:.8rem;
+  line-height:1.45;
+  color:var(--ink-mute);
+}
+.callbox__copy{
+  appearance:none;
+  min-height:40px;
+  padding:0 14px;
+  border:1px solid var(--line);
+  border-radius:2px;
+  background:transparent;
+  color:var(--ink-soft);
+  font:500 .72rem/1 var(--sans);
+  letter-spacing:.06em;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:border-color .25s var(--ease),color .25s var(--ease),background .25s var(--ease);
+}
+.callbox__copy:hover{border-color:var(--gold-deep);color:var(--gold-deep)}
+.callbox__copy:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.callbox__copy.is-done{border-color:var(--gold-deep);color:var(--gold-deep);background:rgba(154,122,70,.08)}
+.callbox__hint{
+  margin-top:1.1em;
+  font-size:.78rem;
+  line-height:1.55;
+  color:var(--ink-mute);
+}
 
 /* ---------- появление ---------- */
 
@@ -1548,7 +1708,8 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   .bar .btn{min-height:36px;padding:0 .9em;font-size:.76rem}
   .bar__tools{gap:6px}
   .bar__sq{width:34px;height:34px;min-height:34px}
-  .totop{width:40px;height:40px;bottom:14px;right:12px}  .hero__copy{
+  .totop{width:40px;height:40px;bottom:14px;right:12px}
+  .hero__copy{
     padding-top:calc(56px + 16px);
     padding-bottom:clamp(40px,8vh,64px);
     justify-content:space-between;
@@ -1587,6 +1748,11 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   .crow__k{padding-top:0}
   .contacts__map{aspect-ratio:4/3}
   .foot__name{font-size:1.06rem}
+  .foot__contact{grid-template-columns:1fr;gap:.15em}
+  .callbox{padding:12px}
+  .callbox__card{padding:22px 18px 20px}
+  .callbox__row{grid-template-columns:1fr;gap:10px}
+  .callbox__copy{justify-self:start}
   .album{margin-top:26px}
   .album__tab{font-size:.76rem;padding:10px 11px}
   .album__expand{min-height:40px;padding:0 10px;gap:.45em;font-size:.66rem;letter-spacing:.05em}

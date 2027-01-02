@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Golos+Text:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cg fill='none' stroke='%23B08D57' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M60 10v180'/%3E%3Cpath d='M44 44h32'/%3E%3Cpath d='M8 84h104'/%3E%3Cpath d='M83 154l-46-16'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=20270102d">
+<link rel="stylesheet" href="assets/css/site.css?v=20270102e">
 <script>document.documentElement.classList.add("js");</script>
 <script type="application/ld+json">
 {
@@ -88,7 +88,7 @@
       <span class="bar__season-half bar__season-half--summer" aria-hidden="true"></span>
       <span class="bar__season-half bar__season-half--winter" aria-hidden="true"></span>
     </button>
-    <a class="btn btn--gold bar__call" href="tel:+79159299109" aria-label="Позвонить в храм: +7 915 929-91-09">
+    <a class="btn btn--gold bar__call" href="tel:+79159299109" data-call aria-haspopup="dialog" aria-controls="callbox" aria-label="Позвонить в храм: +7 915 929-91-09">
       <span class="bar__call-full" aria-hidden="true">Позвонить в храм</span>
       <span class="bar__call-short" aria-hidden="true">Позвонить</span>
     </a>
@@ -372,10 +372,17 @@
             <p class="crow__v">156004, Кострома,<br>улица Евгения Осетрова, 4</p>
           </div>
           <div class="crow">
-            <p class="crow__k">Телефон</p>
+            <p class="crow__k">Мобильный</p>
             <p class="crow__v">
               <a href="tel:+79159299109">+7 915 929-91-09</a><br>
-              <a href="tel:+74942499109">49-91-09</a> <span class="crow__note">местный, только в Костроме</span>
+              <span class="crow__note">можно звонить из любого города</span>
+            </p>
+          </div>
+          <div class="crow">
+            <p class="crow__k">Местный</p>
+            <p class="crow__v">
+              <a href="tel:+74942499109">49-91-09</a><br>
+              <span class="crow__note">только в Костроме, городской номер (код 4942)</span>
             </p>
           </div>
           <div class="crow">
@@ -519,7 +526,7 @@
       <svg class="cross cross--big" viewBox="0 0 120 200" aria-hidden="true"><use href="#cross"/></svg>
       <h2 class="final__h">Заходите. Здесь тихо <em>и светло</em></h2>
       <p class="final__p">Если нужна помощь, совет или просто разговор — позвоните в храм.</p>
-      <a class="btn btn--gold" href="tel:+79159299109">Позвонить</a>
+      <a class="btn btn--gold" href="tel:+79159299109" data-call aria-haspopup="dialog" aria-controls="callbox">Позвонить</a>
     </div>
   </section>
 
@@ -530,14 +537,57 @@
     <div>
       <p class="foot__name">Храм Святого Апостола и Евангелиста Иоанна Богослова</p>
       <p class="foot__legal">Официальный сайт храма г. Костромы. Костромская епархия Русской Православной Церкви (Московский Патриархат).</p>
-      <p class="foot__legal">156004, г. Кострома, ул. Евгения Осетрова, 4 · <a href="tel:+79159299109">+7 915 929-91-09</a> · <a href="tel:+74942499109">49-91-09</a></p>
+      <div class="foot__contacts">
+        <p class="foot__contact">
+          <span class="foot__contact-k">Адрес</span>
+          <span class="foot__contact-v">156004, г. Кострома, ул. Евгения Осетрова, 4</span>
+        </p>
+        <p class="foot__contact">
+          <span class="foot__contact-k">Мобильный</span>
+          <span class="foot__contact-v"><a href="tel:+79159299109">+7 915 929-91-09</a></span>
+        </p>
+        <p class="foot__contact">
+          <span class="foot__contact-k">Местный</span>
+          <span class="foot__contact-v"><a href="tel:+74942499109">49-91-09</a> <span class="foot__contact-note">только в Костроме</span></span>
+        </p>
+      </div>
     </div>
     <div class="foot__right">
       <p>Расписание богослужений на неделю - в группе храма во ВКонтакте.</p>
-      <p class="foot__copy">© 2026 Приход храма св. ап. Иоанна Богослова</p>
+      <p class="foot__copy">© 2027 Приход храма св. ап. Иоанна Богослова</p>
     </div>
   </div>
 </footer>
+
+<div class="callbox" id="callbox" role="dialog" aria-modal="true" aria-labelledby="callbox-title" hidden>
+  <div class="callbox__backdrop" data-call-close></div>
+  <div class="callbox__card" role="document">
+    <button class="callbox__x" type="button" data-call-close aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <p class="label">Связаться с храмом</p>
+    <h3 class="callbox__title" id="callbox-title">Позвонить в храм</h3>
+    <div class="callbox__list">
+      <div class="callbox__row">
+        <div>
+          <p class="callbox__kind">Мобильный</p>
+          <a class="callbox__num" href="tel:+79159299109">+7 915 929-91-09</a>
+          <p class="callbox__note">Можно звонить из любого города</p>
+        </div>
+        <button class="callbox__copy" type="button" data-copy="+7 915 929-91-09">Скопировать</button>
+      </div>
+      <div class="callbox__row">
+        <div>
+          <p class="callbox__kind">Местный, только в Костроме</p>
+          <a class="callbox__num" href="tel:+74942499109">49-91-09</a>
+          <p class="callbox__note">Городской номер, 6 цифр. Код города: 4942</p>
+        </div>
+        <button class="callbox__copy" type="button" data-copy="+7 4942 49-91-09">Скопировать</button>
+      </div>
+    </div>
+    <p class="callbox__hint">С телефона нажмите на номер, чтобы позвонить. На компьютере удобно нажать «Скопировать» и вставить номер в телефон.</p>
+  </div>
+</div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden>
   <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb="prev" aria-label="Предыдущее фото">
@@ -556,6 +606,7 @@
   </button>
 </div>
 
+<script src="assets/js/call.js?v=20270102e" defer></script>
 <script src="assets/js/gallery.js?v=20270102d" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
