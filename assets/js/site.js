@@ -365,46 +365,4 @@
     canvas.style.display = "none";
   }
 
-  /* ---------- ссылки на Дзен, если их скрывает блокировщик ----------
-     Некоторые блокировщики (например, в браузере Telegram) прячут все
-     ссылки на dzen.ru. Если ссылка на сайте скрыта, ведём её через свою
-     страницу-переход dzen.html - она сразу открывает нужную статью. */
-  (function () {
-    var dzenLinks = Array.prototype.slice.call(document.querySelectorAll('a[href^="https://dzen.ru/"]'));
-    if (!dzenLinks.length) return;
-
-    function hiddenByFilter(el) {
-      var s = window.getComputedStyle(el);
-      return s.display === "none" || s.visibility === "hidden";
-    }
-
-    function checkDzen() {
-      for (var i = 0; i < dzenLinks.length; i++) {
-        var el = dzenLinks[i];
-        var href = el.getAttribute("href") || "";
-        if (href.indexOf("dzen.ru/") === -1) continue;
-        if (!hiddenByFilter(el)) continue;
-        var m = href.match(/^https:\/\/dzen\.ru\/(id|a)\/([A-Za-z0-9_-]+)/);
-        if (!m) continue;
-        el.setAttribute("data-dzen", href);
-        el.setAttribute("href", "dzen.html#" + m[1] + "/" + m[2]);
-      }
-    }
-
-    window.addEventListener("load", function () {
-      checkDzen();
-      setTimeout(checkDzen, 400);
-      setTimeout(checkDzen, 1500);
-    });
-    document.addEventListener("click", function () {
-      setTimeout(checkDzen, 60);
-      setTimeout(checkDzen, 700);
-    });
-    if (document.readyState === "complete") {
-      checkDzen();
-      setTimeout(checkDzen, 400);
-      setTimeout(checkDzen, 1500);
-    }
-  })();
-
 })();
