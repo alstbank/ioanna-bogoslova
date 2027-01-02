@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF8F4">
+<title>Переход в Дзен - храм Иоанна Богослова, Кострома</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#FAF8F4;color:#26221E;font-family:"Golos Text","Segoe UI",Arial,sans-serif}
+  .box{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+  .box p{margin:0;font-size:1rem;line-height:1.5}
+  .box a{color:#7E8EA6}
+</style>
+</head>
+<body>
+<div class="box">
+  <p>Открываем Дзен…</p>
+  <p><a id="fallback" href="#">Открыть Дзен вручную</a></p>
+</div>
+<script>
+/* Промежуточная страница перехода в Дзен: нужна, чтобы кнопки на сайте
+   не прятал блокировщик, который скрывает прямые ссылки на dzen.ru. */
+(function () {
+  "use strict";
+  var h = location.hash.replace(/^#/, "");
+  if (!/^(id|a)\/[A-Za-z0-9_-]+$/.test(h)) h = "id/624d7553a22af832e88ac7dc";
+  var url = "https://" + "dzen" + ".ru/" + h;
+  var a = document.getElementById("fallback");
+  if (a) a.setAttribute("href", url);
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
