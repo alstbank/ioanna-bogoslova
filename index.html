@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Golos+Text:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cg fill='none' stroke='%23B08D57' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M60 10v180'/%3E%3Cpath d='M44 44h32'/%3E%3Cpath d='M8 84h104'/%3E%3Cpath d='M83 154l-46-16'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=20270102c">
+<link rel="stylesheet" href="assets/css/site.css?v=20270102d">
 <script>document.documentElement.classList.add("js");</script>
 <script type="application/ld+json">
 {
@@ -287,180 +287,36 @@
           <p class="label">05 · Галерея</p>
           <h2 class="h2" id="gallery-title">Храм в <em>фотографиях</em></h2>
         </div>
-        <p class="sec-head__note">Снаружи и внутри: пять глав, росписи, иконостас и свет из окон. Фотографии из альбомов настоятеля - нажмите на кадр, чтобы увеличить.</p>
+        <p class="sec-head__note">Снаружи и внутри: пять глав, росписи, иконостас и свет из окон. Фотографии из альбомов настоятеля: листайте стрелками или нажмите на кадр, чтобы развернуть.</p>
       </header>
 
-      <div class="gal__bar">
-        <div class="gal__tabs" aria-label="Разделы галереи">
-          <button class="gal__tab is-active" type="button" data-filter="all" aria-pressed="true">Все <span>54</span></button>
-          <button class="gal__tab" type="button" data-filter="ext" aria-pressed="false">Снаружи <span>25</span></button>
-          <button class="gal__tab" type="button" data-filter="int" aria-pressed="false">Внутри <span>29</span></button>
+      <div class="album rv" id="album">
+        <div class="album__top">
+          <div class="album__tabs" role="group" aria-label="Альбомы храма">
+            <button class="album__tab is-active" type="button" data-album="ext" aria-pressed="true">Снаружи <span>25</span></button>
+            <button class="album__tab" type="button" data-album="int" aria-pressed="false">Внутри <span>29</span></button>
+          </div>
+          <button class="album__expand" type="button" data-album-expand aria-label="Развернуть фото на весь экран">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Развернуть</span>
+          </button>
         </div>
-      </div>
 
-      <div class="gal__grid" id="galGrid">
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-01.jpg" aria-label="Открыть фото: храм снаружи, 1">
-          <img src="assets/img/gallery/ext-01-sm.jpg" width="480" height="360" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-02.jpg" aria-label="Открыть фото: храм снаружи, 2">
-          <img src="assets/img/gallery/ext-02-sm.jpg" width="480" height="117" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-03.jpg" aria-label="Открыть фото: храм снаружи, 3">
-          <img src="assets/img/gallery/ext-03-sm.jpg" width="480" height="360" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-04.jpg" aria-label="Открыть фото: храм снаружи, 4">
-          <img src="assets/img/gallery/ext-04-sm.jpg" width="360" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-05.jpg" aria-label="Открыть фото: храм снаружи, 5">
-          <img src="assets/img/gallery/ext-05-sm.jpg" width="480" height="360" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-06.jpg" aria-label="Открыть фото: храм снаружи, 6">
-          <img src="assets/img/gallery/ext-06-sm.jpg" width="360" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-07.jpg" aria-label="Открыть фото: храм снаружи, 7">
-          <img src="assets/img/gallery/ext-07-sm.jpg" width="360" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-08.jpg" aria-label="Открыть фото: храм снаружи, 8">
-          <img src="assets/img/gallery/ext-08-sm.jpg" width="480" height="360" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-09.jpg" aria-label="Открыть фото: храм снаружи, 9">
-          <img src="assets/img/gallery/ext-09-sm.jpg" width="334" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-10.jpg" aria-label="Открыть фото: храм снаружи, 10">
-          <img src="assets/img/gallery/ext-10-sm.jpg" width="330" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-11.jpg" aria-label="Открыть фото: храм снаружи, 11">
-          <img src="assets/img/gallery/ext-11-sm.jpg" width="332" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-12.jpg" aria-label="Открыть фото: храм снаружи, 12">
-          <img src="assets/img/gallery/ext-12-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-13.jpg" aria-label="Открыть фото: храм снаружи, 13">
-          <img src="assets/img/gallery/ext-13-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-14.jpg" aria-label="Открыть фото: храм снаружи, 14">
-          <img src="assets/img/gallery/ext-14-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-15.jpg" aria-label="Открыть фото: храм снаружи, 15">
-          <img src="assets/img/gallery/ext-15-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-16.jpg" aria-label="Открыть фото: храм снаружи, 16">
-          <img src="assets/img/gallery/ext-16-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-17.jpg" aria-label="Открыть фото: храм снаружи, 17">
-          <img src="assets/img/gallery/ext-17-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-18.jpg" aria-label="Открыть фото: храм снаружи, 18">
-          <img src="assets/img/gallery/ext-18-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-19.jpg" aria-label="Открыть фото: храм снаружи, 19">
-          <img src="assets/img/gallery/ext-19-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-20.jpg" aria-label="Открыть фото: храм снаружи, 20">
-          <img src="assets/img/gallery/ext-20-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-21.jpg" aria-label="Открыть фото: храм снаружи, 21">
-          <img src="assets/img/gallery/ext-21-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-22.jpg" aria-label="Открыть фото: храм снаружи, 22">
-          <img src="assets/img/gallery/ext-22-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-23.jpg" aria-label="Открыть фото: храм снаружи, 23">
-          <img src="assets/img/gallery/ext-23-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-24.jpg" aria-label="Открыть фото: храм снаружи, 24">
-          <img src="assets/img/gallery/ext-24-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="ext" data-src="assets/img/gallery/ext-25.jpg" aria-label="Открыть фото: храм снаружи, 25">
-          <img src="assets/img/gallery/ext-25-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, снаружи" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-01.jpg" aria-label="Открыть фото: храм внутри, 1">
-          <img src="assets/img/gallery/int-01-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-02.jpg" aria-label="Открыть фото: храм внутри, 2">
-          <img src="assets/img/gallery/int-02-sm.jpg" width="360" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-03.jpg" aria-label="Открыть фото: храм внутри, 3">
-          <img src="assets/img/gallery/int-03-sm.jpg" width="360" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-04.jpg" aria-label="Открыть фото: храм внутри, 4">
-          <img src="assets/img/gallery/int-04-sm.jpg" width="360" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-05.jpg" aria-label="Открыть фото: храм внутри, 5">
-          <img src="assets/img/gallery/int-05-sm.jpg" width="480" height="338" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-06.jpg" aria-label="Открыть фото: храм внутри, 6">
-          <img src="assets/img/gallery/int-06-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-07.jpg" aria-label="Открыть фото: храм внутри, 7">
-          <img src="assets/img/gallery/int-07-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-08.jpg" aria-label="Открыть фото: храм внутри, 8">
-          <img src="assets/img/gallery/int-08-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-09.jpg" aria-label="Открыть фото: храм внутри, 9">
-          <img src="assets/img/gallery/int-09-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-10.jpg" aria-label="Открыть фото: храм внутри, 10">
-          <img src="assets/img/gallery/int-10-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-11.jpg" aria-label="Открыть фото: храм внутри, 11">
-          <img src="assets/img/gallery/int-11-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-12.jpg" aria-label="Открыть фото: храм внутри, 12">
-          <img src="assets/img/gallery/int-12-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-13.jpg" aria-label="Открыть фото: храм внутри, 13">
-          <img src="assets/img/gallery/int-13-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-14.jpg" aria-label="Открыть фото: храм внутри, 14">
-          <img src="assets/img/gallery/int-14-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-15.jpg" aria-label="Открыть фото: храм внутри, 15">
-          <img src="assets/img/gallery/int-15-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-16.jpg" aria-label="Открыть фото: храм внутри, 16">
-          <img src="assets/img/gallery/int-16-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-17.jpg" aria-label="Открыть фото: храм внутри, 17">
-          <img src="assets/img/gallery/int-17-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-18.jpg" aria-label="Открыть фото: храм внутри, 18">
-          <img src="assets/img/gallery/int-18-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-19.jpg" aria-label="Открыть фото: храм внутри, 19">
-          <img src="assets/img/gallery/int-19-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-20.jpg" aria-label="Открыть фото: храм внутри, 20">
-          <img src="assets/img/gallery/int-20-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-21.jpg" aria-label="Открыть фото: храм внутри, 21">
-          <img src="assets/img/gallery/int-21-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-22.jpg" aria-label="Открыть фото: храм внутри, 22">
-          <img src="assets/img/gallery/int-22-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-23.jpg" aria-label="Открыть фото: храм внутри, 23">
-          <img src="assets/img/gallery/int-23-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-24.jpg" aria-label="Открыть фото: храм внутри, 24">
-          <img src="assets/img/gallery/int-24-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-25.jpg" aria-label="Открыть фото: храм внутри, 25">
-          <img src="assets/img/gallery/int-25-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-26.jpg" aria-label="Открыть фото: храм внутри, 26">
-          <img src="assets/img/gallery/int-26-sm.jpg" width="320" height="480" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-27.jpg" aria-label="Открыть фото: храм внутри, 27">
-          <img src="assets/img/gallery/int-27-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-28.jpg" aria-label="Открыть фото: храм внутри, 28">
-          <img src="assets/img/gallery/int-28-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
-        <button class="gal__item rv" type="button" data-kind="int" data-src="assets/img/gallery/int-29.jpg" aria-label="Открыть фото: храм внутри, 29">
-          <img src="assets/img/gallery/int-29-sm.jpg" width="480" height="320" alt="Храм апостола Иоанна Богослова, внутри" loading="lazy">
-        </button>
+        <div class="album__stage" id="albumStage" role="group" aria-label="Фото храма снаружи" tabindex="0">
+          <img class="album__img" id="albumImg" src="assets/img/gallery/ext-01.jpg" width="1600" height="1200" alt="Храм апостола Иоанна Богослова, снаружи - фото 1 из 25" loading="lazy" decoding="async">
+          <button class="album__arrow album__arrow--prev" type="button" data-album-prev aria-label="Предыдущее фото">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="album__arrow album__arrow--next" type="button" data-album-next aria-label="Следующее фото">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="album__foot">
+          <p class="album__count" id="albumCount" aria-live="polite">1 / 25</p>
+          <span class="album__line" aria-hidden="true"><span class="album__bar" id="albumBar"></span></span>
+          <p class="album__hint">Листайте стрелками или свайпом</p>
+        </div>
       </div>
     </div>
   </section>
@@ -694,12 +550,13 @@
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="next" aria-label="Следующее фото">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <button class="lightbox__close" type="button" data-lb="close" aria-label="Закрыть">
+  <button class="lightbox__close" type="button" data-lb="close" aria-label="Свернуть фото">
+    <span>Свернуть</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
   </button>
 </div>
 
-<script src="assets/js/gallery.js" defer></script>
+<script src="assets/js/gallery.js?v=20270102d" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
