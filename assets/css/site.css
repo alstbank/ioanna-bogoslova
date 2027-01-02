@@ -25,8 +25,6 @@
   --gutter:clamp(20px,5vw,64px);
   --wrap:1280px;
   --ease:cubic-bezier(.16,1,.3,1);
-  /* мелкое зерно против полосок на градиентах (2.7 КБ) */
-  --grain:url("data:image/png;base64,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");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -628,16 +626,14 @@ html.is-summer .snow{opacity:0}
 /* ---------- 02 · слово ---------- */
 
 .word{
-  background:
-    var(--grain),
-    linear-gradient(
-      to bottom,
-      var(--ice) 0%,
-      var(--ice) 34%,
-      #EDEFEF 62%,
-      #F4F3EE 84%,
-      var(--snow) 100%
-    );
+  background:linear-gradient(
+    to bottom,
+    var(--ice) 0%,
+    var(--ice) 34%,
+    #EDEFEF 62%,
+    #F4F3EE 84%,
+    var(--snow) 100%
+  );
   padding:clamp(96px,13vw,164px) 0;
   text-align:center;
   position:relative;
@@ -1167,7 +1163,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 /* ---------- 06 · богослужения ---------- */
 
 .services{
-  background:var(--grain),linear-gradient(to bottom,rgba(126,142,166,0) 0,rgba(126,142,166,.22) 45px,rgba(126,142,166,.62) 105px,#7E8EA6 180px);
+  background:linear-gradient(to bottom,rgba(126,142,166,0) 0,#7E8EA6 110px);
   color:var(--ink);
   padding:clamp(84px,11vw,150px) 0;
   position:relative;
@@ -1240,7 +1236,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 /* ---------- 08 · контакты ---------- */
 
 .contacts{
-  background:var(--grain),linear-gradient(to bottom,#7E8EA6 0,rgba(126,142,166,.62) 75px,rgba(126,142,166,.22) 135px,rgba(126,142,166,0) 190px),var(--snow);
+  background:linear-gradient(to bottom,#7E8EA6 0px,rgba(126,142,166,0) 150px),var(--snow);
   padding:clamp(84px,11vw,150px) 0;
 }
 .contacts__grid{
@@ -1358,7 +1354,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 
 .social{
   padding:clamp(64px,8vw,110px) 0;
-  background:var(--grain),linear-gradient(to bottom,var(--snow) 0%,#F3F4F3 35%,var(--ice) 100%);
+  background:linear-gradient(to bottom,var(--snow) 0%,var(--ice) 100%);
   border-top:1px solid var(--line-soft);
   position:relative;
   overflow:hidden;
@@ -1434,7 +1430,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 .articles{
   position:relative;
   padding:clamp(84px,11vw,150px) 0;
-  background:var(--grain),linear-gradient(to bottom,var(--ice) 0,#AEBACC 70px,#7E8EA6 200px);
+  background:linear-gradient(to bottom,var(--ice) 0,#AEBACC 70px,#7E8EA6 200px);
   color:var(--ink);
   overflow:hidden;
 }
@@ -1626,7 +1622,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 /* ---------- 09 · финал ---------- */
 
 .final{
-  background:var(--grain),linear-gradient(to bottom,#7E8EA6 0%,#98A7BB 18%,#BBC6D3 31%,var(--ice) 42%,#F2F2F1 70%,var(--snow) 100%);
+  background:linear-gradient(to bottom,#7E8EA6 0%,var(--ice) 38%,var(--snow) 100%);
   padding:clamp(90px,12vw,160px) 0;
   text-align:center;
 }
@@ -1895,8 +1891,6 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
 }
 
 @media (max-width:760px){
-  .services{background:var(--grain),linear-gradient(to bottom,rgba(126,142,166,0) 0,rgba(126,142,166,.24) 34px,rgba(126,142,166,.66) 78px,#7E8EA6 130px)}
-  .contacts{background:var(--grain),linear-gradient(to bottom,#7E8EA6 0,rgba(126,142,166,.66) 60px,rgba(126,142,166,.24) 110px,rgba(126,142,166,0) 150px),var(--snow)}
   .bar__nav{display:none}
   .articles__grid{grid-template-columns:1fr}
   .article{min-height:0}
