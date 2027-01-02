@@ -55,9 +55,14 @@
   }
 
   /* ---------- переключатель лето / зима ---------- */
-  var seasonBtn = document.getElementById("season");
+  /* на пробе два переключателя (кленовый и берёзовый лист) - работают оба */
+  var seasonBtns = Array.prototype.slice.call(document.querySelectorAll("[data-season]"));
   var seasonAt = -1e9;
   var waiting = false;
+
+  function eachSeasonBtn(fn) {
+    for (var b = 0; b < seasonBtns.length; b++) fn(seasonBtns[b]);
+  }
 
   /* кадры другого сезона лежат с заглушкой вместо ссылки (data-src),
      чтобы не качать их тем, кто сезон не меняет */
@@ -139,11 +144,12 @@
   function applySeason(summer, save) {
     if (summer !== isSummer()) seasonAt = performance.now();
     root.classList.toggle("is-summer", summer);
-    if (seasonBtn) {
-      seasonBtn.setAttribute("aria-pressed", summer ? "true" : "false");
-      seasonBtn.title = summer ? "Сейчас лето - нажмите, чтобы вернуть зиму" : "Сейчас зима - нажмите, чтобы вернуть лето";
-      seasonBtn.setAttribute("aria-label", summer ? "Сейчас лето, переключить на зиму" : "Сейчас зима, переключить на лето");
-    }
+    eachSeasonBtn(function (btn) {
+      var name = btn.getAttribute("data-name");
+      btn.setAttribute("aria-pressed", summer ? "true" : "false");
+      btn.title = (name ? name + " · " : "") + (summer ? "сейчас лето - нажмите, чтобы вернуть зиму" : "сейчас зима - нажмите, чтобы включить лето");
+      btn.setAttribute("aria-label", (name ? name + ": " : "") + (summer ? "сейчас лето, переключить на зиму" : "сейчас зима, переключить на лето"));
+    });
     if (save) {
       try {
         localStorage.setItem("hram-season", summer ? "summer" : "winter");
@@ -154,7 +160,7 @@
 
   function stopWaiting() {
     waiting = false;
-    if (seasonBtn) seasonBtn.classList.remove("is-wait");
+    eachSeasonBtn(function (btn) { btn.classList.remove("is-wait"); });
   }
 
   /* лето включаем, когда главный летний кадр уже на месте, - иначе первый экран мигнёт пустым */
@@ -167,7 +173,7 @@
       return;
     }
     waiting = true;
-    if (seasonBtn) seasonBtn.classList.add("is-wait");
+    eachSeasonBtn(function (btn) { btn.classList.add("is-wait"); });
     timer = window.setTimeout(stopWaiting, 7000);
     heroImg.addEventListener("load", function () {
       window.clearTimeout(timer);
@@ -198,15 +204,15 @@
     var warm = function () {
       if (!isSummer() && heroSummer) request(heroSummer);
     };
-    if (seasonBtn) {
-      seasonBtn.addEventListener("pointerenter", warm);
-      seasonBtn.addEventListener("focus", warm);
-    }
+    eachSeasonBtn(function (btn) {
+      btn.addEventListener("pointerenter", warm);
+      btn.addEventListener("focus", warm);
+    });
     window.setTimeout(warm, 6000);
   }
 
-  if (seasonBtn) {
-    seasonBtn.addEventListener("click", function () {
+  eachSeasonBtn(function (btn) {
+    btn.addEventListener("click", function () {
       if (waiting) return;
       if (isSummer()) {
         requestAll(false);
@@ -215,7 +221,7 @@
         showSummer();
       }
     });
-  }
+  });
 
   /* ---------- снег по всему сайту ---------- */
   var canvas = document.getElementById("snow");

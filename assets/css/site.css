@@ -352,31 +352,58 @@ h3{
 }
 .bar__sq:hover{border-color:var(--gold);box-shadow:0 6px 18px -10px rgba(154,122,70,.8)}
 
-/* переключатель лето / зима */
+/* переключатель лето / зима: временно два варианта на выбор (кленовый лист / берёзовый лист) */
+.bar__seasons{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
 .bar__season{
   position:relative;
   overflow:hidden;
+  width:64px;
+  height:34px;
   padding:0;
+  border:1px solid rgba(154,122,70,.45);
+  border-radius:2px;
+  background:rgba(250,248,244,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
 }
 .bar__season-half{
   position:absolute;
   top:0;
   bottom:0;
   width:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   transition:opacity .45s var(--ease),filter .45s var(--ease);
 }
 .bar__season-half--summer{
   left:0;
-  background:linear-gradient(160deg,#8AA85F 0%,#C7A45E 100%);
-  opacity:.42;
+  background:linear-gradient(120deg,#A9BC83 0%,#D0C48F 34%,#EFE4C8 50%,#E6D9DF 58%,#D2BE83 78%,#C7A45E 100%);
+  opacity:.55;
+  filter:saturate(.75);
 }
 .bar__season-half--winter{
   right:0;
-  background:linear-gradient(200deg,#F7F4ED 0%,#D6DFE8 100%);
-  opacity:.42;
+  background:linear-gradient(120deg,#FBF9F4 0%,#E9EFF4 34%,#F8F1F2 50%,#DCE4EC 66%,#C9D4DF 100%);
+  opacity:.55;
+  filter:saturate(.8);
 }
-html:not(.is-summer) .bar__season-half--winter{opacity:1}
-html.is-summer .bar__season-half--summer{opacity:1}
+html:not(.is-summer) .bar__season-half--winter,
+html.is-summer .bar__season-half--summer{opacity:1;filter:none}
+.bar__season-icon{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:19px;
+  height:19px;
+  transition:transform .45s var(--ease);
+}
+.bar__season-half--summer .bar__season-icon{color:#5C7442;fill:#5C7442;stroke:#5C7442}
+.bar__season-half--winter .bar__season-icon{color:#7E8EA6}
 .bar__season::after{
   content:"";
   position:absolute;
@@ -384,7 +411,23 @@ html.is-summer .bar__season-half--summer{opacity:1}
   top:0;
   bottom:0;
   width:1px;
-  background:rgba(154,122,70,.5);
+  background:rgba(154,122,70,.42);
+  pointer-events:none;
+}
+/* мягкий перелив, как у золотой кнопки */
+.bar__season::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.18) 53%,transparent 66%);
+  transform:translateX(-130%);
+  animation:seasonSweep 11s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes seasonSweep{
+  0%,58%{transform:translateX(-130%)}
+  86%,100%{transform:translateX(130%)}
 }
 .bar__season:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
@@ -1700,6 +1743,14 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   .social__emblem{width:clamp(150px,34vw,190px)}
 }
 
+@media (max-width:840px){
+  .bar__nav{gap:8px;font-size:.72rem}
+  .bar .btn{padding:0 .85em;font-size:.75rem}
+  .bar__seasons{gap:4px}
+  .bar__season{width:46px;height:27px;min-height:0}
+  .bar__season-icon{width:15px;height:15px}
+}
+
 @media (max-width:760px){
   .bar__nav{display:none}
   .articles__grid{grid-template-columns:1fr}
@@ -1717,6 +1768,9 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   .bar .btn{min-height:36px;padding:0 .9em;font-size:.76rem}
   .bar__tools{gap:6px}
   .bar__sq{width:34px;height:34px;min-height:34px}
+  .bar__seasons{gap:5px}
+  .bar__season{width:48px;height:28px;min-height:0}
+  .bar__season-icon{width:16px;height:16px}
   .totop{width:40px;height:40px;bottom:14px;right:12px}
   .hero__copy{
     padding-top:calc(56px + 16px);
@@ -1796,6 +1850,12 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   .lightbox__close{min-height:42px;padding:0 11px 0 13px;font-size:.7rem;letter-spacing:.08em;top:10px;right:10px}
 }
 
+@media (max-width:430px){
+  .bar__seasons{flex-direction:column;gap:4px}
+  .bar__season{width:46px;height:23px;min-height:0}
+  .bar__season-icon{width:14px;height:14px}
+}
+
 @media (max-width:380px){
   .bar{gap:6px;padding-inline:14px}
   .bar__mark{font-size:.86rem;gap:.45em}
@@ -1803,6 +1863,7 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   .bar__mark svg{width:17px}
   .bar__tools{gap:5px}
   .bar__sq{width:32px;height:32px;min-height:32px}
+  .bar__season{width:46px;height:23px;min-height:0}
   .bar .btn{min-height:32px;padding:0 .7em;font-size:.7rem}
 }
 
@@ -1811,4 +1872,5 @@ html.is-summer .season.has-summer .season__img--winter{opacity:0}
   .js .rv{opacity:1;transform:none;transition:none}
   .hero__photo img{animation:none}
   .hero__scroll span{animation:none}
+  .bar__season::before{animation:none;display:none}
 }
